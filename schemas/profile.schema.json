@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://baremetal.local/schemas/profile.schema.json",
+  "title": "BaremetalProvisionProfile",
+  "description": "v0.1 baremetal machine profile. Empty Administrator passwords are forbidden; passwords are prompt or generated only — never a plaintext empty default.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "disk", "image"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Profile display name."
+    },
+    "disk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selector", "layout"],
+      "properties": {
+        "selector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bus_type", "minimum_size_gib"],
+          "properties": {
+            "bus_type": {
+              "type": "string",
+              "enum": ["nvme", "scsi", "virtio", "sata", "any"],
+              "description": "Storage bus filter for target disk selection."
+            },
+            "minimum_size_gib": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Minimum disk size in GiB; must be greater than zero."
+            },
+            "exclude_removable": {
+              "type": "boolean",
+              "default": true
+            },
+            "exclude_winpe_media": {
+              "type": "boolean",
+              "default": true
+            },
+            "serial": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional exact disk serial match."
+            }
+          }
+        },
+        "layout": {
+          "type": "string",
+          "enum": ["efi-single"],
+          "description": "Disk layout preset. v0.1 supports efi-single only."
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["synthetic", "windows"],
+          "description": "synthetic = CI fixture WIM (no Windows boot claim). windows = BYO real Windows WIM."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["wim"],
+          "default": "wim"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to WIM on provisioning media or WinPE volume. Never commit Windows WIMs to the repo."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      }
+    },
+    "users": {
+      "type": "array",
+      "description": "Local accounts to create. No empty-password Administrator defaults are allowed.",
+      "items": {
+        "$ref": "#/$defs/userAccount"
+      }
+    },
+    "hostname": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hostname template; may include {{ serial }}."
+    },
+    "oobe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create_local_accounts": {
+          "type": "boolean"
+        },
+        "hide_supported_pages": {
+          "type": "boolean"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cleanup_unattend_secrets": {
+          "type": "boolean",
+          "description": "When true, remove persistent unattend/Panther copies containing credentials after use."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "userAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "password"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [""]
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "password": {
+          "$ref": "#/$defs/passwordSpec"
+        }
+      }
+    },
+    "passwordSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "description": "Password delivery. Plaintext password values (including empty strings) are not part of the schema and must not be supplied.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["prompt", "generated"],
+          "description": "prompt = ask operator; generated = engine creates a secret. Empty/default Administrator passwords are not supported."
+        },
+        "output": {
+          "type": "string",
+          "enum": ["console", "file"],
+          "description": "Where to deliver a generated password. console is forbidden with -NonInteractive."
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional logical destination for file output (e.g. provisioning-media). Engine resolves the drive letter."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": { "const": "generated" }
+            },
+            "required": ["mode"]
+          },
+          "then": {
+            "required": ["output"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "output": { "const": "file" }
+            },
+            "required": ["output"]
+          },
+          "then": {
+            "properties": {
+              "destination": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": ["value"]
+          },
+          {
+            "required": ["plaintext"]
+          },
+          {
+            "required": ["password"]
+          },
+          {
+            "required": ["clearText"]
+          },
+          {
+            "required": ["cleartext"]
+          }
+        ]
+      }
+    }
+  }
+}

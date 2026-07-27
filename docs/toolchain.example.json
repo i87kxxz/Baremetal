@@ -1,0 +1,32 @@
+﻿{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-27T00:00:00.0000000Z",
+  "adkRoot": "C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit",
+  "adkVersion": "10.1.26100.2454",
+  "comment": "Example only. Real discovery is written to .baremetal/toolchain.json by scripts/bootstrap-deps.ps1 (gitignored).",
+  "paths": {
+    "copype": "C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit\\Windows Preinstallation Environment\\copype.cmd",
+    "MakeWinPEMedia": "C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit\\Windows Preinstallation Environment\\MakeWinPEMedia.cmd",
+    "oscdimg": "C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit\\Deployment Tools\\amd64\\Oscdimg\\oscdimg.exe",
+    "dism": "C:\\Windows\\System32\\dism.exe",
+    "bcdboot": "C:\\Windows\\System32\\bcdboot.exe",
+    "qemu": "C:\\Program Files\\qemu\\qemu-system-x86_64.exe",
+    "ovmf": "C:\\Program Files\\qemu\\share\\edk2-x86_64-code.fd"
+  },
+  "ovmfFound": true,
+  "verification": {
+    "copype": true,
+    "MakeWinPEMedia": true,
+    "oscdimg": true,
+    "dism": true,
+    "bcdboot": true,
+    "qemu": true,
+    "ovmfFound": true,
+    "ovmf": true
+  },
+  "installedThisRun": [],
+  "notes": [
+    "Machine-specific paths. Do not commit.",
+    "ADK and WinPE add-on versions must match. OVMF is required for UEFI QEMU tests; SeaBIOS is never a pass."
+  ]
+}

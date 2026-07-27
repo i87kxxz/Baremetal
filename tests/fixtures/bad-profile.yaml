@@ -1,0 +1,10 @@
+# Bad profile: missing required disk.selector.bus_type and image.path
+name: bad-profile
+disk:
+  selector:
+    minimum_size_gib: 8
+  layout: efi-single
+image:
+  type: wim
+  index: 1
+  kind: synthetic

@@ -1,0 +1,28 @@
+﻿# Synthetic QEMU smoke profile baked into WinPE overlay — safe (no retail WIM).
+name: qemu-smoke
+disk:
+  selector:
+    bus_type: any
+    minimum_size_gib: 4
+    exclude_removable: true
+    exclude_winpe_media: true
+  layout: efi-single
+image:
+  type: wim
+  path: X:\Baremetal\images\synthetic-root
+  index: 1
+  kind: synthetic
+users:
+  - name: BMAdmin
+    groups: [Administrators]
+    # generated + file + provisioning-media (not console) for NonInteractive
+    password:
+      mode: generated
+      output: file
+      destination: provisioning-media
+hostname: BM-{{ serial }}
+oobe:
+  create_local_accounts: true
+  hide_supported_pages: true
+security:
+  cleanup_unattend_secrets: true

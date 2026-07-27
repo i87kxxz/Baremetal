@@ -1,0 +1,79 @@
+﻿# baremetal
+
+# Local toolchain discovery (bootstrap-deps.ps1)
+.baremetal/
+
+# Build / run outputs (keep empty placeholders)
+out/
+!out/.gitkeep
+logs/
+!logs/.gitkeep
+secrets/
+!secrets/.gitkeep
+!secrets/README.md
+
+# Windows images — never commit
+*.wim
+*.iso
+*.esd
+*.swm
+*.vhd
+*.vhdx
+*.ffu
+
+# Local / large test assets
+tests/assets/
+tests/qemu/out/
+tests/qemu/_work/
+*.qcow2
+*.raw
+
+# Secrets / keys (never commit real secrets)
+*.pfx
+*.pem
+*.key
+*.p12
+.env
+.env.*
+credentials.json
+**/unattend.xml
+
+# Common junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+*.swp
+*.swo
+ehthumbs.db
+$RECYCLE.BIN/
+*.stackdump
+
+# Editor / IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+
+# PowerShell / .NET build artifacts (vendored libs under engine/lib/ are tracked)
+*.dll
+!engine/lib/**/*.dll
+*.pdb
+!engine/lib/**/*.pdb
+*.nupkg
+packages/
+bin/
+obj/
+
+# Node / Python (if tooling appears later)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/

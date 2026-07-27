@@ -1,0 +1,58 @@
+# =============================================================================
+# BYO-WIM example — Windows 11 (local / lab)
+# =============================================================================
+# Copy this file (e.g. to win11-local.yaml — gitignored locally) and point
+# image.path at YOUR legally obtained install.wim.
+#
+# NEVER commit:
+#   - install.wim / install.esd / Windows ISOs
+#   - product keys
+#   - generated passwords or unattend.xml with secrets
+#
+# You must provide the WIM path yourself. This repo does not ship Windows media.
+# =============================================================================
+
+name: win11-local-example
+
+disk:
+  # Prefer an explicit bus_type so the selector cannot accidentally match
+  # removable/USB WinPE media. Add serial for NonInteractive destructive apply.
+  selector:
+    bus_type: nvme
+    minimum_size_gib: 64
+    exclude_removable: true
+    exclude_winpe_media: true
+    # serial: YOUR-DISK-SERIAL   # required with -NonInteractive -AllowDestructive
+  layout: efi-single
+
+image:
+  type: wim
+  # kind: windows → real Windows image (BCDBoot / Boot Manager path).
+  kind: windows
+  index: 1
+  # BYO only — edit locally; do not commit a real path into the repo if it
+  # reveals private media layout. Examples:
+  #   path: D:\ISOs\Win11\sources\install.wim
+  #   path: X:\images\install.wim
+  path: X:\images\install.wim
+
+users:
+  - name: LocalAdmin
+    groups: [Administrators]
+    # Empty passwords are forbidden. Prefer generated secrets.
+    # For -NonInteractive: use output: file + destination: provisioning-media.
+    # password.output: console is a hard error under -NonInteractive.
+    password:
+      mode: generated
+      output: file
+      destination: provisioning-media
+
+hostname: WIN-{{ serial }}
+
+oobe:
+  create_local_accounts: true
+  hide_supported_pages: true
+
+security:
+  # Strip secrets from unattend after apply so they are not left on disk.
+  cleanup_unattend_secrets: true

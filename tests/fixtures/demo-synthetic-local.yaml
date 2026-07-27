@@ -1,0 +1,26 @@
+﻿name: demo-synthetic-local
+disk:
+  selector:
+    bus_type: virtio
+    minimum_size_gib: 8
+    exclude_removable: true
+    exclude_winpe_media: true
+  layout: efi-single
+image:
+  type: wim
+  path: tests/fixtures/synthetic-root
+  index: 1
+  kind: synthetic
+users:
+  - name: BMAdmin
+    groups: [Administrators]
+    password:
+      mode: generated
+      output: file
+      destination: provisioning-media
+hostname: BM-{{ serial }}
+oobe:
+  create_local_accounts: true
+  hide_supported_pages: true
+security:
+  cleanup_unattend_secrets: true
