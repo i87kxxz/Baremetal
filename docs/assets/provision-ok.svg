@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <rect width="960" height="420" fill="#0b1020"/>
+  <text x="32" y="40" fill="#7dd3fc" font-family="Consolas,monospace" font-size="18">Administrator: X:\Windows\System32\cmd.exe</text>
+  <text x="32" y="88" fill="#e5e7eb" font-family="Consolas,monospace" font-size="16">baremetal WinPE starting...</text>
+  <text x="32" y="118" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] Resolve profile: X:\Baremetal\profiles\qemu-smoke.yaml</text>
+  <text x="32" y="148" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] Wrote plan: X:\Baremetal\plan.json</text>
+  <text x="32" y="178" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] NonInteractive erase authorized for BMTEST001</text>
+  <text x="32" y="208" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] Disk stage Succeeded (efi-single)</text>
+  <text x="32" y="238" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] Image stage Succeeded (synthetic)</text>
+  <text x="32" y="268" fill="#93c5fd" font-family="Consolas,monospace" font-size="16">[INFO] Unattend + Boot + Cleanup complete</text>
+  <text x="32" y="310" fill="#4ade80" font-family="Consolas,monospace" font-size="22" font-weight="700">PROVISION_OK</text>
+  <text x="32" y="350" fill="#9ca3af" font-family="Consolas,monospace" font-size="14">QEMU + OVMF · ESP-disk boot · serial=BMTEST001 · synthetic CI</text>
+  <text x="32" y="390" fill="#6b7280" font-family="Consolas,monospace" font-size="12">Illustrative success path for README (v0.1 demo)</text>
+</svg>

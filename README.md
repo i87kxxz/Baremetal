@@ -4,6 +4,20 @@ Declarative bare-metal provisioning for Windows PE: YAML profile → plan → di
 
 **Status:** v0.1 frozen demo path (synthetic CI; ESP-disk QEMU smoke).
 
+![baremetal flow](docs/assets/flow.png)
+
+```mermaid
+flowchart LR
+  YAML[YAML_profile] --> Plan[ProvisionPlan]
+  Plan --> WinPE[WinPE_engine]
+  WinPE --> Disk[Disk_stage]
+  Disk --> Image[Image_stage]
+  Image --> Unattend[Unattend_boot]
+  Unattend --> OK[PROVISION_OK]
+```
+
+![PROVISION_OK success path](docs/assets/provision-ok.svg)
+
 ## What works
 
 - Detect-first toolchain bootstrap (`scripts/bootstrap-deps.ps1`) → `.baremetal/toolchain.json` (gitignored)
@@ -47,6 +61,21 @@ python .\tests\qemu\create_esp_image.py          # out/baremetal-winpe-esp.raw (
 ```
 
 Docs: [ARCHITECTURE](docs/ARCHITECTURE.md) · [QEMU / smoke](docs/QEMU.md) · [Profiles](docs/PROFILES.md)
+
+## Roadmap
+
+| Version | Focus |
+|---------|--------|
+| **v0.1** | Frozen demo path (this release): YAML → plan → WinPE stages → synthetic QEMU/OVMF smoke |
+| **v0.2** | C# WPF configurator for profiles and safe dry-runs |
+| **v0.3** | Bootable USB creator from built WinPE media |
+| **v0.4** | Post-provision application installer hooks |
+| **v0.5** | Safe post-install tweaks (documented, reversible) |
+| **v0.6** | WinPE GUI over the same engine contracts |
+
+## Profiles
+
+See [docs/PROFILES.md](docs/PROFILES.md). Examples: [`profiles/demo.yaml`](profiles/demo.yaml) (synthetic), [`profiles/win11-local.example.yaml`](profiles/win11-local.example.yaml) (BYO Windows WIM).
 
 ## License
 
