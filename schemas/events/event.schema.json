@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://baremetal.local/schemas/events/event.schema.json",
+  "title": "BaremetalProvisionEvent",
+  "description": "JSONL progress/diagnostic event emitted on the host↔engine bridge.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "event", "timestampUtc"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Event envelope schema version."
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Event name (e.g. stage.progress, stage.completed, error)."
+    },
+    "stage": {
+      "type": ["string", "null"],
+      "description": "Optional provision stage name."
+    },
+    "percent": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Optional overall or stage progress percent."
+    },
+    "message": {
+      "type": ["string", "null"],
+      "description": "Human-readable detail; must not contain plaintext secrets."
+    },
+    "timestampUtc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp when the event was produced."
+    }
+  }
+}

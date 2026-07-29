@@ -1,0 +1,54 @@
+{
+
+
+
+  "number": 5,
+
+
+
+  "model": "Samsung Portable SSD T7",
+
+
+
+  "serial": "USBFIXED001",
+
+
+
+  "busType": "USB",
+
+
+
+  "sizeGib": 931.51,
+
+
+
+  "sizeBytes": 1000204886016,
+
+
+
+  "isRemovable": false,
+
+
+
+  "partitionStyle": "GPT",
+
+
+
+  "friendlyName": "Samsung Portable SSD T7",
+
+
+
+  "isSystem": false,
+
+
+
+  "isBoot": false,
+
+
+
+  "isWinPeSource": false
+
+
+
+}
+

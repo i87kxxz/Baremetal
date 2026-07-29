@@ -1,0 +1,7 @@
+<UserControl x:Class="Baremetal.Studio.Views.PostProvisionStepView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel Margin="4"><TextBlock Text="Post-Provision applications" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
+ <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Margin="0,0,0,8" ToolTip="Search applications"/>
+ <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+ <ListBox ItemsSource="{Binding Applications}" DisplayMemberPath="Application.Name" MinHeight="260"><ListBox.ItemTemplate><DataTemplate><CheckBox IsChecked="{Binding IsSelected}" Margin="4"><TextBlock><Run Text="{Binding Application.Category}"/><Run Text=" — "/><Run Text="{Binding Application.Name}"/></TextBlock></CheckBox></DataTemplate></ListBox.ItemTemplate></ListBox>
+ </StackPanel>
+</UserControl>

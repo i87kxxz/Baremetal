@@ -1,0 +1,86 @@
+<UserControl x:Class="Baremetal.Studio.Views.DryRunStepView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="120" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="100" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Dry run (WhatIf)"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,8" />
+
+        <TextBlock Grid.Row="1"
+                   Text="{Binding StatusMessage}"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12"
+                   Foreground="{DynamicResource SecondaryTextBrush}" />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Run WhatIf"
+                    Command="{Binding RunWhatIfCommand}"
+                    IsEnabled="{Binding IsRunEnabled}"
+                    Width="140"
+                    HorizontalAlignment="Left"
+                    TabIndex="1"
+                    Style="{StaticResource AccentButtonStyle}"
+                    ToolTip="Runs scripts/invoke-engine.ps1 -WhatIf -PlanOut -EmitJsonEvents only (never authorizes destructive provision)."
+                    Margin="0,0,12,0" />
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    Width="100"
+                    HorizontalAlignment="Left"
+                    TabIndex="2"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    ToolTip="Cancel the in-progress WhatIf run." />
+        </StackPanel>
+
+        <DockPanel Grid.Row="3" Margin="0,0,0,12">
+            <TextBlock DockPanel.Dock="Top"
+                       Text="Progress events"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6" />
+            <ListBox ItemsSource="{Binding ProgressItems}"
+                     TabIndex="3"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayText}"
+                                   TextWrapping="Wrap"
+                                   FontFamily="Consolas"
+                                   FontSize="12" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <TextBlock Grid.Row="4"
+                   Text="PlanOut preview (redacted)"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6" />
+
+        <TextBox Grid.Row="5"
+                 Text="{Binding PlanPreview, Mode=OneWay}"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 FontFamily="Consolas"
+                 TabIndex="4"
+                 Style="{StaticResource FieldTextBoxStyle}" />
+    </Grid>
+</UserControl>

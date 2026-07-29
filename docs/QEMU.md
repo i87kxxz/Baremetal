@@ -72,6 +72,7 @@ Local one-shot:
 | `tests/qemu/run-qemu-smoke.ps1` | OVMF + **ESP preferred** (ISO fallback), data disk `serial=BMTEST001`, requires `PROVISION_OK` |
 | `tests/qemu/run-smoke-lite.ps1` | Non-elevated **folder** smoke: enforces OVMF presence, runs image/unattend/boot stages to `out/smoke-lite`, writes markers (no guest VM) |
 | `tests/qemu/run-qemu-full.ps1` | Optional BYO WIM path; skips with exit 0 if `-WindowsWim` omitted; delegates boot wait to `run-qemu-smoke.ps1 -Full` |
+| `tests/qemu/run-postprovision-vm-smoke.ps1` | Dedicated v0.4 first-sign-in VM smoke prep/evidence verifier; mock provider, manual sign-in |
 | `tests/qemu/create_esp_image.py` | Userspace GPT+FAT32 ESP from `out/winpe-working/media` (no admin) |
 | `tests/qemu/create-winpe-boot-disk.ps1` | Elevated VHDX ESP via diskpart |
 | `tests/qemu/rebuild-winpe-iso.ps1` | Rebuild ISO from existing media via `oscdimg` (no DISM remount) |
@@ -95,3 +96,5 @@ python .\tests\qemu\create_esp_image.py
 ```
 
 Exit codes from smoke: `0` = `PROVISION_OK` gate passed; non-zero = OVMF missing, QEMU missing, timeout, or `PROVISION_FAIL`.
+
+`PROVISION_OK` remains reserved for WinPE/provision evidence. v0.4 first-sign-in evidence uses the separate `POSTPROVISION_OK` marker and procedure in [POSTPROVISION_VM_SMOKE.md](POSTPROVISION_VM_SMOKE.md).

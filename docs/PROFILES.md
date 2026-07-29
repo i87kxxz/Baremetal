@@ -20,13 +20,29 @@ See `profiles/demo.yaml`:
 
 Synthetic path is the **default CI** image story. No Windows WIM is required or committed.
 
-## Bring your own Windows WIM
+## Bring your own Windows WIM / ESD
 
 See `profiles/win11-local.example.yaml`:
 
 - Set `image.kind: windows`
-- Point `image.path` at your legally obtained `install.wim` / ESD
+- Set `image.type: wim` (schema enum is **`wim` only** — never `iso`)
+- Point `image.path` at your legally obtained `install.wim` **or** `install.esd`
+- ESD is a first-class apply payload: DISM `/Apply-Image` is extension-agnostic; Baremetal does **not** convert ESD→WIM in v0.3
 - Local accounts via unattend; online Microsoft account screens hidden when OOBE flags are set
+
+### Label-relative media paths (Bootable USB Creator)
+
+Profiles written onto Baremetal USB media must **not** hardcode `X:\Baremetal\...` (WinPE `X:` is typically a RAM disk). Use volume-label form instead:
+
+```yaml
+image:
+  kind: windows
+  type: wim
+  path: volume:BAREMETAL_DATA\Baremetal\images\install.esd
+  index: 1
+```
+
+At provision time the engine resolves `volume:BAREMETAL_DATA\...` to the current drive letter (and checks `Baremetal\MEDIA_OK`). See [USB.md](USB.md).
 
 Use with optional full smoke:
 

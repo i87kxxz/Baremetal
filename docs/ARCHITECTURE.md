@@ -10,6 +10,22 @@ UEFI firmware (OVMF in QEMU) → WinPE (boot.wim) → startnet → Invoke-Bareme
 
 WinPE media is built with the Windows ADK (`copype` + optional components + injected engine/profiles). Tool paths come from `.baremetal/toolchain.json` (see [bootstrap](#toolchain--bootstrap)), never from inventing PATH guesses at provision time.
 
+## v0.4 Post-Provision
+
+After Windows has first booted, `Baremetal.PostProvision` is a separate provider-based runner. Studio selects applications from a file-backed catalog and produces a separate runner configuration; it does not extend profile YAML or change provisioning semantics. The v0.4 Winget installer runs sequentially, records per-application results and scope, and uses a durable state file (`Pending`, `Running`, `Completed`, `CompletedWithFailures`, or `FatalFailure`). A single-instance lock and a three-launch ceiling prevent duplicate installation and infinite sign-in retries. The first-sign-in task is removed only after a durable terminal summary is written.
+
+The installed-Windows handoff is opt-in through the process-local `BAREMETAL_POSTPROVISION_SOURCE_ROOT`, `BAREMETAL_POSTPROVISION_CONFIG`, and `BAREMETAL_POSTPROVISION_ADMIN` values. When all three are present during the existing unattend stage, the runner/config are copied under `ProgramData\Baremetal\PostProvision` and an idempotent `SetupComplete.cmd` helper registers the elevated first-logon task. Missing values are a strict no-op; staging errors are warnings and cannot fail provisioning.
+
+### PostProvision retry and terminal rules
+
+- `Pending` becomes `Running` before an installation attempt; the launch count is persisted first.
+- Each application retries only within its bounded installer policy. Successful applications are skipped on a recovery launch; failed and unattempted applications remain eligible.
+- A machine-scope Winget attempt is made first where the catalog supports it; a failed machine-scope path falls back to user scope and records the final scope.
+- An unexpected runner failure returns to `Pending` for recovery, with at most three total launches. The third failed launch becomes `FatalFailure`.
+- `Completed`, `CompletedWithFailures`, and `FatalFailure` are terminal. The final summary (and optional `POSTPROVISION_OK` marker) is written before terminal state is persisted and before the scheduled task is removed.
+
+Windows Media Acquisition remains an archived, isolated subsystem; see [FUTURE_MEDIA_ACQUISITION.md](FUTURE_MEDIA_ACQUISITION.md).
+
 ## Stage pipeline
 
 1. Resolve YAML profile (`schemas/profile.schema.json`)
@@ -71,6 +87,7 @@ Critical ADK tools missing → bootstrap exit `2`. QEMU/OVMF may be optional for
 | `tests/unit/` | Pester unit tests |
 | `tests/qemu/` | OVMF smoke, ESP image helpers, serial/marker gates |
 | `scripts/` | `bootstrap-deps.ps1`, `ci-local.ps1` |
+| `src/Baremetal.PostProvision/` | Provider interfaces, Winget runner, catalog, durable execution state |
 | `.baremetal/` | Local toolchain discovery (gitignored) |
 | `out/` | Build/smoke outputs (gitignored) |
 

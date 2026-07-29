@@ -6,8 +6,9 @@
 .DESCRIPTION
   1. Ensures toolchain via scripts/bootstrap-deps.ps1 (detect-first → .baremetal/)
   2. Runs Pester unit tests under tests/unit
-  3. Unless -SkipQemu: runs tests/qemu/run-qemu-smoke.ps1 (ESP-disk preferred under OVMF)
-  4. With -Full: requires -WindowsWim and runs the full/BYO path
+  3. Unless -SkipDotNet: runs `dotnet test src/Baremetal.sln --nologo`
+  4. Unless -SkipQemu: runs tests/qemu/run-qemu-smoke.ps1 (ESP-disk preferred under OVMF)
+  5. With -Full: requires -WindowsWim and runs the full/BYO path
 
   Exit codes:
     0  all selected steps passed
@@ -15,7 +16,10 @@
     2  toolchain bootstrap reported critical tools missing
 
 .PARAMETER SkipQemu
-  Skip QEMU / OVMF guest smoke (still runs unit tests + toolchain ensure).
+  Skip QEMU / OVMF guest smoke (still runs unit tests, dotnet test, toolchain ensure).
+
+.PARAMETER SkipDotNet
+  Skip `dotnet test` (engine-only / Pester-focused runs).
 
 .PARAMETER Full
   Optional Windows Boot Manager / windows-kind path. Requires -WindowsWim.
@@ -32,6 +36,7 @@
 [CmdletBinding()]
 param(
     [switch]$SkipQemu,
+    [switch]$SkipDotNet,
     [switch]$Full,
     [string]$WindowsWim,
     [switch]$SkipInstall,
@@ -60,6 +65,15 @@ function Exit-Ci {
         else { Write-Host "[ci-local] FAIL: $Message" }
     }
     exit $Code
+}
+
+function Ensure-DotNetOnPath {
+    $pfDotnet = Join-Path ${env:ProgramFiles} 'dotnet'
+    $pfDotnetExe = Join-Path $pfDotnet 'dotnet.exe'
+    if ((Test-Path -LiteralPath $pfDotnetExe) -and ($env:PATH -notlike "*$pfDotnet*")) {
+        $env:PATH = "$pfDotnet;$env:PATH"
+        Write-Ci "Prepended to PATH: $pfDotnet"
+    }
 }
 
 # --- validate switches ---
@@ -118,10 +132,36 @@ if ($pesterResult.FailedCount -gt 0) {
 }
 Write-Ci "unit tests PASS ($($pesterResult.PassedCount) passed)"
 
-# --- 3) qemu smoke (ESP path) ---
+# --- 3) dotnet test (Studio / Shared / bridge) ---
+if ($SkipDotNet) {
+    Write-Ci 'Skipping dotnet test (-SkipDotNet).'
+}
+else {
+    Write-Ci '== dotnet test (src/Baremetal.sln) =='
+    Ensure-DotNetOnPath
+    $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
+    if (-not $dotnet) {
+        Exit-Ci -Code 1 -Message 'dotnet not found on PATH (expected under Program Files\dotnet).'
+    }
+    $sln = Join-Path $RepoRoot 'src\Baremetal.sln'
+    if (-not (Test-Path -LiteralPath $sln)) {
+        Exit-Ci -Code 1 -Message "Missing solution: $sln"
+    }
+    & dotnet test $sln --nologo
+    $dotnetExit = $LASTEXITCODE
+    if ($null -eq $dotnetExit) { $dotnetExit = 0 }
+    if ($dotnetExit -ne 0) {
+        Exit-Ci -Code 1 -Message "dotnet test failed (exit $dotnetExit)."
+    }
+    Write-Ci 'dotnet test PASS'
+}
+
+# --- 4) qemu smoke (ESP path) ---
 if ($SkipQemu) {
     Write-Ci 'Skipping QEMU smoke (-SkipQemu).'
-    Exit-Ci -Code 0 -Message 'ci-local PASS (unit only)'
+    $parts = @('Pester')
+    if (-not $SkipDotNet) { $parts += 'dotnet' }
+    Exit-Ci -Code 0 -Message ("ci-local PASS ({0})" -f ($parts -join ' + '))
 }
 
 Write-Ci '== QEMU smoke (ESP-disk preferred; OVMF required; SeaBIOS never a pass) =='

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "applications": [
+    { "id": "git", "name": "Git", "category": "Development", "wingetId": "Git.Git", "machineScopeSupported": true },
+    { "id": "vscode", "name": "Visual Studio Code", "category": "Development", "wingetId": "Microsoft.VisualStudioCode", "machineScopeSupported": true },
+    { "id": "visual-studio", "name": "Visual Studio", "category": "Development", "wingetId": "Microsoft.VisualStudio.2022.Community", "machineScopeSupported": true },
+    { "id": "dotnet-sdk", "name": ".NET SDK", "category": "Development", "wingetId": "Microsoft.DotNet.SDK.8", "machineScopeSupported": true },
+    { "id": "python", "name": "Python", "category": "Development", "wingetId": "Python.Python.3.12", "machineScopeSupported": false },
+    { "id": "nodejs", "name": "Node.js", "category": "Development", "wingetId": "OpenJS.NodeJS.LTS", "machineScopeSupported": true },
+    { "id": "rust", "name": "Rust", "category": "Development", "wingetId": "Rustlang.Rustup", "machineScopeSupported": false },
+    { "id": "chrome", "name": "Chrome", "category": "Browsers", "wingetId": "Google.Chrome", "machineScopeSupported": true },
+    { "id": "firefox", "name": "Firefox", "category": "Browsers", "wingetId": "Mozilla.Firefox", "machineScopeSupported": true },
+    { "id": "brave", "name": "Brave", "category": "Browsers", "wingetId": "Brave.Brave", "machineScopeSupported": true },
+    { "id": "7zip", "name": "7-Zip", "category": "Utilities", "wingetId": "7zip.7zip", "machineScopeSupported": true },
+    { "id": "powertoys", "name": "PowerToys", "category": "Utilities", "wingetId": "Microsoft.PowerToys", "machineScopeSupported": true },
+    { "id": "everything", "name": "Everything", "category": "Utilities", "wingetId": "voidtools.Everything", "machineScopeSupported": true },
+    { "id": "notepadpp", "name": "Notepad++", "category": "Utilities", "wingetId": "Notepad++.Notepad++", "machineScopeSupported": true },
+    { "id": "discord", "name": "Discord", "category": "Communication", "wingetId": "Discord.Discord", "machineScopeSupported": false },
+    { "id": "steam", "name": "Steam", "category": "Gaming", "wingetId": "Valve.Steam", "machineScopeSupported": false },
+    { "id": "epic", "name": "Epic Games Launcher", "category": "Gaming", "wingetId": "EpicGames.EpicGamesLauncher", "machineScopeSupported": false }
+  ]
+}
