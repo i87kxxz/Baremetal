@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog>
+  <Product id="windows-11" productName="Windows 11">
+    <Release id="24h2" releaseName="Windows 11, version 24H2">
+      <Download url="https://software-download.microsoft.com/pr/Win11_24H2_English_x64.iso" fileName="Win11_24H2_English_x64.iso" length="123456" sha1="0123456789abcdef0123456789abcdef01234567" language="en-us" languageName="English" architecture="x64" />
+    </Release>
+  </Product>
+</Catalog>

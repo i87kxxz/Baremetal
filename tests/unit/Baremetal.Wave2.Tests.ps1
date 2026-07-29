@@ -63,6 +63,8 @@ Describe 'Unattend + cleanup' {
         $cleanup = [System.Collections.Generic.List[string]]::new()
         $result = Invoke-BaremetalUnattendStage -Plan $plan -WindowsRoot $winRoot -SecretSinkRoot $script:SinkRoot -CleanupPaths $cleanup
         $result.Status | Should -Be 'Succeeded'
+        $result.Details.PostProvision | Should -Be $null
+        Test-Path -LiteralPath (Join-Path $winRoot 'ProgramData\Baremetal\PostProvision') | Should -BeFalse
         $unattend = [string]$result.Details.UnattendPath
         Test-Path -LiteralPath $unattend | Should -BeTrue
         @(Get-ChildItem -LiteralPath $script:SinkRoot -Filter '*.txt').Count | Should -BeGreaterThan 0

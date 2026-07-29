@@ -18,6 +18,7 @@ $privateRoots = @(
     'Private\Validation'
     'Private\Templating'
     'Private\Logging'
+    'Private\Events'
     'Private\Hardware'
     'Private\State'
     'Private\Secrets'
@@ -25,6 +26,7 @@ $privateRoots = @(
     'Private\Image'
     'Private\Boot'
     'Private\Unattend'
+    'Private\PostProvision'
     'Private\Cleanup'
 )
 
@@ -47,6 +49,7 @@ Export-ModuleMember -Function @(
     'Invoke-BaremetalDiskStage'
     'Invoke-BaremetalImageStage'
     'Invoke-BaremetalUnattendStage'
+    'Invoke-BaremetalPostProvisionHandoff'
     'Invoke-BaremetalBootStage'
     'Invoke-BaremetalCleanupStage'
     'Invoke-BaremetalProvision'
@@ -62,6 +65,8 @@ Export-ModuleMember -Function @(
     'New-BaremetalFixtureWimContent'
     'New-BaremetalCaptureFixtureWim'
     'Invoke-BaremetalImageApply'
+    'Resolve-BaremetalVolumePath'
+    'Find-BaremetalVolumeRoot'
     'Invoke-BaremetalBootConfigure'
     'New-BaremetalUnattendXml'
     'Invoke-BaremetalUnattendGenerate'

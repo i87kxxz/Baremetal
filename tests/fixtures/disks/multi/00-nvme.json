@@ -1,0 +1,22 @@
+{
+
+  "number": 0,
+
+  "model": "Samsung SSD 970 EVO Plus 500GB",
+
+  "serial": "S4EVNX0M123456",
+
+  "busType": "NVMe",
+
+  "sizeGib": 465.76,
+
+  "sizeBytes": 500107862016,
+
+  "isRemovable": false,
+
+  "partitionStyle": "GPT",
+
+  "friendlyName": "Samsung SSD 970 EVO Plus 500GB"
+
+}
+

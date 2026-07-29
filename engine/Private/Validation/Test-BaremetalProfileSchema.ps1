@@ -102,6 +102,13 @@ function Test-BaremetalProfileSchema {
         if ([string]::IsNullOrWhiteSpace([string]$path)) {
             Add-Err "Required property 'image.path' is missing or empty."
         }
+        else {
+            # type:wim + .iso is invalid — Studio must resolve ISO → install.wim|esd first.
+            $pathTrim = ([string]$path).Trim().TrimEnd('\', '/')
+            if ($pathTrim -match '(?i)\.iso$') {
+                Add-Err "Property 'image.path' must not end with .iso (got '$pathTrim'). Resolve the ISO to sources\install.wim or sources\install.esd (or a volume:BAREMETAL_DATA\... media path) before plan/apply."
+            }
+        }
 
         $index = Get-Prop $image 'index'
         if ($null -ne $index -and [string]$index -ne '') {

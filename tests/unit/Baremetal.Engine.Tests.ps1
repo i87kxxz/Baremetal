@@ -31,6 +31,58 @@ Describe 'Resolve-BaremetalProfile' {
         { Resolve-BaremetalProfile -Path $script:BadProfile } |
             Should -Throw -ExpectedMessage '*schema validation failed*'
     }
+
+    It 'rejects type:wim with an .iso image.path' {
+        $isoProfile = Join-Path $TestDrive 'wim-iso-path.yaml'
+        @'
+name: wim-iso-bad
+disk:
+  selector:
+    bus_type: any
+    minimum_size_gib: 32
+  layout: efi-single
+image:
+  kind: windows
+  type: wim
+  path: C:\Downloads\windows-10.iso
+  index: 1
+'@ | Set-Content -LiteralPath $isoProfile -Encoding UTF8
+
+        { Resolve-BaremetalProfile -Path $isoProfile } |
+            Should -Throw -ExpectedMessage '*.iso*'
+    }
+}
+
+Describe 'New-BaremetalProvisionPlan image.path contract' {
+    It 'rejects PlanOut build when image.path ends with .iso' {
+        $profile = [pscustomobject]@{
+            Name     = 'iso-plan'
+            Hostname = 'BM-{{ serial }}'
+            Disk     = [pscustomobject]@{
+                layout   = 'efi-single'
+                selector = [pscustomobject]@{
+                    bus_type          = 'any'
+                    minimum_size_gib  = 32
+                    exclude_removable = $true
+                    exclude_winpe_media = $true
+                    serial            = $null
+                }
+            }
+            Image    = [pscustomobject]@{
+                kind  = 'windows'
+                type  = 'wim'
+                path  = 'C:\Users\Arsha\Downloads\windows-10.iso'
+                index = 1
+            }
+            Users    = @()
+            Security = [pscustomobject]@{ cleanup_unattend_secrets = $true }
+            Oobe     = $null
+            SourcePath = $null
+        }
+
+        { New-BaremetalProvisionPlan -Profile $profile -ExpectedDiskSerial 'BMTEST001' } |
+            Should -Throw -ExpectedMessage '*.iso*'
+    }
 }
 
 Describe 'Templating and AccountPlan' {

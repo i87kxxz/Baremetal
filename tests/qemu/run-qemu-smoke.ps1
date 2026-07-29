@@ -44,6 +44,29 @@ function Format-QemuFileArg {
     return ('"{0}"' -f $norm)
 }
 
+function Start-BaremetalQemuProcess {
+    <#
+      PowerShell 5.1 can surface both Path and PATH from the desktop host.
+      Start-Process then rejects its environment dictionary. ProcessStartInfo
+      launches QEMU directly and avoids that duplicate-key merge.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$FilePath,
+        [Parameter(Mandatory)][string[]]$ArgumentList,
+        [Parameter(Mandatory)][string]$StdErrPath,
+        [Parameter(Mandatory)][string]$StdOutPath
+    )
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $FilePath
+    $psi.Arguments = ($ArgumentList -join ' ')
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $psi
+    [void]$process.Start()
+    return $process
+}
+
 $toolchainPath = Join-Path $RepoRoot '.baremetal\toolchain.json'
 if (-not (Test-Path -LiteralPath $toolchainPath)) {
     Write-QemuSmokeFail 'Missing toolchain.json - run scripts/bootstrap-deps.ps1 first.'
@@ -201,8 +224,7 @@ $qemuArgs += @(
 
 Write-Host "[qemu] cmdline: $qemu $($qemuArgs -join ' ')"
 
-$proc = Start-Process -FilePath $qemu -ArgumentList $qemuArgs -PassThru -WindowStyle Hidden `
-    -RedirectStandardError $qemuStderr -RedirectStandardOutput (Join-Path $outDir 'qemu-stdout.log')
+$proc = Start-BaremetalQemuProcess -FilePath $qemu -ArgumentList $qemuArgs -StdErrPath $qemuStderr -StdOutPath (Join-Path $outDir 'qemu-stdout.log')
 Start-Sleep -Seconds 3
 if ($proc.HasExited) {
     $err = if (Test-Path $qemuStderr) { Get-Content $qemuStderr -Raw } else { '' }
@@ -279,12 +301,20 @@ if (-not $ok -and $useEsp) {
     & $qemuImg convert -f qcow2 -O raw $DiskPath $rawDisk
     $markerPy = Join-Path $PSScriptRoot 'read_esp_marker.py'
     if ((Test-Path -LiteralPath $markerPy) -and (Test-Path -LiteralPath $rawDisk)) {
-        # NativeCommandError from python stderr must not abort under $ErrorActionPreference Stop.
-        $prevEap = $ErrorActionPreference
-        $ErrorActionPreference = 'Continue'
-        $markerOut = & python $markerPy $rawDisk 2>&1 | Out-String
-        $ErrorActionPreference = $prevEap
-        Write-Host "[qemu] marker probe: $markerOut"
+        # NativeCommandError from Python stderr must not abort under $ErrorActionPreference Stop.
+        $python = Get-Command python -ErrorAction SilentlyContinue
+        if (-not $python) { $python = Get-Command py -ErrorAction SilentlyContinue }
+        $markerOut = ''
+        if ($python) {
+            $prevEap = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            $markerOut = & $python.Source $markerPy $rawDisk 2>&1 | Out-String
+            $ErrorActionPreference = $prevEap
+            Write-Host "[qemu] marker probe: $markerOut"
+        }
+        else {
+            Write-Host '[qemu] Python unavailable; EFI marker probe skipped.'
+        }
         if ($markerOut -match 'PROVISION_OK') {
             $ok = $true
             $serialText = @"
@@ -333,5 +363,3 @@ if ($excerpt) {
     Write-Host $excerpt
 }
 exit 0
-
-

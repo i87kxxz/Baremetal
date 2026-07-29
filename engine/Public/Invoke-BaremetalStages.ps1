@@ -221,6 +221,19 @@ function Invoke-BaremetalUnattendStage {
             -UnattendOutputPath $UnattendOutputPath `
             -CleanupPaths $CleanupPaths
 
+        # Optional v0.4 handoff. It is activated only when all three process-local
+        # values are supplied by the caller; the frozen v0-v0.3 path is unchanged.
+        $postSource = [Environment]::GetEnvironmentVariable('BAREMETAL_POSTPROVISION_SOURCE_ROOT')
+        $postConfig = [Environment]::GetEnvironmentVariable('BAREMETAL_POSTPROVISION_CONFIG')
+        $postAdmin = [Environment]::GetEnvironmentVariable('BAREMETAL_POSTPROVISION_ADMIN')
+        $handoff = $null
+        if (-not [string]::IsNullOrWhiteSpace($postSource) -and
+            -not [string]::IsNullOrWhiteSpace($postConfig) -and
+            -not [string]::IsNullOrWhiteSpace($postAdmin)) {
+            $handoff = Invoke-BaremetalPostProvisionHandoff -WindowsRoot $WindowsRoot -SourceRoot $postSource -ConfigurationPath $postConfig -Administrator $postAdmin
+            if (-not $handoff.Succeeded) { Write-BaremetalLog -Level WARN -Message 'PostProvision handoff was not staged; continuing provisioning.' }
+        }
+
         Update-BaremetalStageState `
             -Plan $Plan `
             -CurrentStage 'UNATTEND_INJECTED' `
@@ -234,6 +247,7 @@ function Invoke-BaremetalUnattendStage {
             UnattendPath = $gen.UnattendPath
             SecretPaths  = @($gen.SecretPaths)
             CleanupCount = @($CleanupPaths).Count
+            PostProvision = $handoff
         })
     }
     catch {

@@ -265,6 +265,9 @@ function Copy-BaremetalOverlay {
         $yaml = [regex]::Replace($yaml, '(?m)^(\s*path:\s*).+$', ('${1}' + $imageGuestPath))
         Set-Content -LiteralPath $qemuSmoke -Value $yaml.TrimEnd() -Encoding UTF8
         Write-WinPeInfo "qemu-smoke image path: $imageGuestPath"
+        # Opt-in COM1 for QEMU -serial capture (real hardware must not probe COM1).
+        Set-Content -LiteralPath (Join-Path $DestBaremetal 'ENABLE_COM1') -Value 'qemu-serial' -Encoding ASCII
+        Write-WinPeInfo 'Wrote X:\Baremetal\ENABLE_COM1 for QEMU serial logging'
     }
 
     $entry = Join-Path $DestBaremetal 'run-baremetal.ps1'

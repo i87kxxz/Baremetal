@@ -2,7 +2,7 @@
 
 Declarative bare-metal provisioning for Windows PE: YAML profile → plan → disk / image / unattend / boot.
 
-**Status:** v0.1 frozen demo path (synthetic CI; ESP-disk QEMU smoke).
+**Status:** v0.1–v0.4 are complete. v0.3.1 Windows Media Acquisition is closed and archived; its implementation is retained as [deferred future work](docs/FUTURE_MEDIA_ACQUISITION.md). See the [v0.4 completion report](docs/V0.4_COMPLETION_REPORT.md).
 
 ![baremetal flow](docs/assets/flow.png)
 
@@ -45,11 +45,16 @@ Import-Module .\engine\Baremetal.psd1 -Force
 Invoke-BaremetalProvision -Profile .\profiles\demo.yaml -WhatIf -PlanOut .\out\plan.json -ExpectedDiskSerial BMTEST001
 
 # One-command local CI (recommended)
-.\scripts\ci-local.ps1 -SkipQemu    # unit tests + toolchain ensure
-.\scripts\ci-local.ps1              # + QEMU ESP-disk smoke (synthetic; needs OVMF + WinPE media/ESP)
+.\scripts\ci-local.ps1 -SkipQemu -SkipInstall   # Pester + dotnet test (+ toolchain detect)
+.\scripts\ci-local.ps1 -SkipQemu                # same, may install missing tools
+.\scripts\ci-local.ps1                          # + QEMU ESP-disk smoke (synthetic; needs OVMF + WinPE media/ESP)
+.\scripts\ci-local.ps1 -SkipDotNet -SkipQemu    # engine-only (Pester, no Studio solution tests)
 
 # Optional BYO Windows WIM (never commit WIMs)
 .\scripts\ci-local.ps1 -Full -WindowsWim D:\path\to\install.wim
+
+# Studio / v0.2 honesty audit (skips QEMU; runs Pester + dotnet + doc/layout gates)
+.\scripts\audit.ps1 -SkipInstall
 ```
 
 ### Rebuild WinPE ISO and ESP image
@@ -60,18 +65,37 @@ python .\tests\qemu\create_esp_image.py          # out/baremetal-winpe-esp.raw (
 # or: .\tests\qemu\rebuild-winpe-iso.ps1          # ISO-only refresh from existing media
 ```
 
-Docs: [ARCHITECTURE](docs/ARCHITECTURE.md) · [QEMU / smoke](docs/QEMU.md) · [Profiles](docs/PROFILES.md)
+Docs: [Documentation index](docs/README.md) · [Collaborators](Collaborators.MD) · [Roadmap](docs/ROADMAP.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [QEMU / smoke](docs/QEMU.md) · [Profiles](docs/PROFILES.md) · [GUI / Studio](docs/GUI.md) · [USB Creator](docs/USB.md) · [Windows Media Acquisition](docs/MEDIA.md) · [Releases](docs/RELEASES.md)
+
+## Baremetal Studio (v0.2–v0.3.1)
+
+**Baremetal Studio** is the C# WPF desktop product over the same PowerShell engine.
+
+- **v0.2:** Non-destructive configurator — profiles, plan preview, `-WhatIf` / `-PlanOut` dry-runs (no target-disk erase from the GUI).
+- **v0.3:** **Bootable USB Creator** — ISO→WIM/ESD resolution, media staging, and USB write with `ERASE-<serial>` confirmation. See [docs/USB.md](docs/USB.md) for prerequisites and known limitations.
+- **v0.3.1:** **Windows Media Acquisition** — closed/archived and disabled in Studio; implementation retained for future work.
+- **v0.4:** **Post-Provision Application Installation** — selected applications install after the first configured administrator sign-in.
+
+```powershell
+# Open / build / run Studio (.NET 8 SDK)
+dotnet build .\src\Baremetal.sln
+dotnet run --project .\src\Baremetal.Studio\Baremetal.Studio.csproj
+dotnet test .\src\Baremetal.sln --nologo
+```
+
+See [docs/GUI.md](docs/GUI.md) for Studio intent and safety guarantees, and [docs/RELEASES.md](docs/RELEASES.md) for the v0.x roadmap vs future products (Companion, Overlay, Baremetal Server as a separate product).
 
 ## Roadmap
 
-| Version | Focus |
-|---------|--------|
-| **v0.1** | Frozen demo path (this release): YAML → plan → WinPE stages → synthetic QEMU/OVMF smoke |
-| **v0.2** | C# WPF configurator for profiles and safe dry-runs |
-| **v0.3** | Bootable USB creator from built WinPE media |
-| **v0.4** | Post-provision application installer hooks |
-| **v0.5** | Safe post-install tweaks (documented, reversible) |
-| **v0.6** | WinPE GUI over the same engine contracts |
+| Version | Focus | Status |
+|---------|--------|--------|
+| **v0.1** | Frozen demo path: YAML → plan → WinPE stages → synthetic QEMU/OVMF smoke | Done (frozen) |
+| **v0.2** | **Baremetal Studio** — profiles, safe dry-runs | Done |
+| **v0.3** | **Bootable USB Creator** (ISO→WIM/ESD resolution included) | Done (known limitations documented) |
+| **v0.3.1** | **Windows Media Acquisition** — retained subsystem | Closed / Archived (Deferred) |
+| **v0.4** | Post-provision application installer hooks | Complete |
+| **v0.5** | Safe post-install tweaks (documented, reversible) | Planned |
+| **v0.6** | WinPE GUI over the same engine contracts | Planned |
 
 ## Profiles
 

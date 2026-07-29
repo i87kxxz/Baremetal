@@ -67,12 +67,16 @@
         "type": {
           "type": "string",
           "enum": ["wim"],
-          "default": "wim"
+          "default": "wim",
+          "description": "Engine image container type. Always wim — covers install.wim and install.esd. Never iso (resolve ISO to WIM/ESD before writing a media profile)."
         },
         "path": {
           "type": "string",
           "minLength": 1,
-          "description": "Path to WIM on provisioning media or WinPE volume. Never commit Windows WIMs to the repo."
+          "description": "Path to WIM/ESD on provisioning media, or volume:BAREMETAL_DATA\\Baremetal\\images\\install.wim|esd. Never commit Windows WIMs to the repo. Never hardcode X:\\Baremetal\\... Never point at a raw .iso (resolve ISO to install.wim|esd first).",
+          "not": {
+            "pattern": ".*\\.[Ii][Ss][Oo]$"
+          }
         },
         "index": {
           "type": "integer",
@@ -112,6 +116,33 @@
         "cleanup_unattend_secrets": {
           "type": "boolean",
           "description": "When true, remove persistent unattend/Panther copies containing credentials after use."
+        }
+      }
+    },
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional v0.2 locale hints for Studio UI and unattend/OOBE. Missing locale means engine defaults apply.",
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "UI language tag (e.g. en-US)."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Region / geographic format (e.g. US)."
+        },
+        "keyboard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Keyboard layout identifier."
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Windows timezone id (e.g. UTC)."
         }
       }
     }

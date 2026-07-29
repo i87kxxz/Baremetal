@@ -1,0 +1,60 @@
+<MCT>
+  <Catalogs>
+    <Catalog version="2.0">
+      <PublishedMedia id="" release="">
+        <Files>
+          <File id="">
+            <FileName>26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Professional</Edition>
+            <Architecture>x64</Architecture>
+            <Size>4680320173</Size>
+            <Sha1>1111111111111111111111111111111111111111</Sha1>
+            <FilePath>http://dl.delivery.mp.microsoft.com/filestreamingservice/files/example/26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FilePath>
+          </File>
+          <File id="">
+            <FileName>26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>ProfessionalN</Edition>
+            <Architecture>x64</Architecture>
+            <Size>4680320173</Size>
+            <Sha1>1111111111111111111111111111111111111111</Sha1>
+            <FilePath>http://dl.delivery.mp.microsoft.com/filestreamingservice/files/example/26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_en-us.esd</FilePath>
+          </File>
+          <File id="">
+            <FileName>26100.4349.250607-1500.ge_release_svc_refresh_CLIENTBUSINESS_VOL_x64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Enterprise</Edition>
+            <Architecture>x64</Architecture>
+            <Size>4500000000</Size>
+            <Sha1>2222222222222222222222222222222222222222</Sha1>
+            <FilePath>http://dl.delivery.mp.microsoft.com/filestreamingservice/files/business/26100.4349.250607-1500.ge_release_svc_refresh_CLIENTBUSINESS_VOL_x64FRE_en-us.esd</FilePath>
+          </File>
+          <File id="">
+            <FileName>26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_ar-sa.esd</FileName>
+            <LanguageCode>ar-sa</LanguageCode>
+            <Language>Arabic (Saudi Arabia)</Language>
+            <Edition>Professional</Edition>
+            <Architecture>x64</Architecture>
+            <Size>4700000000</Size>
+            <Sha1>3333333333333333333333333333333333333333</Sha1>
+            <FilePath>http://dl.delivery.mp.microsoft.com/filestreamingservice/files/arabic/26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_x64FRE_ar-sa.esd</FilePath>
+          </File>
+          <File id="">
+            <FileName>26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_A64FRE_en-us.esd</FileName>
+            <LanguageCode>en-us</LanguageCode>
+            <Language>English (United States)</Language>
+            <Edition>Professional</Edition>
+            <Architecture>ARM64</Architecture>
+            <Size>4300000000</Size>
+            <Sha1>4444444444444444444444444444444444444444</Sha1>
+            <FilePath>http://dl.delivery.mp.microsoft.com/filestreamingservice/files/arm64/26100.4349.250607-1500.ge_release_svc_refresh_CLIENTCONSUMER_RET_A64FRE_en-us.esd</FilePath>
+          </File>
+        </Files>
+      </PublishedMedia>
+    </Catalog>
+  </Catalogs>
+</MCT>

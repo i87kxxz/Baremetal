@@ -27,6 +27,16 @@ function Invoke-BaremetalImageApply {
         throw 'Image path is required.'
     }
 
+    $pathTrim = $path.Trim().TrimEnd('\', '/')
+    if ($pathTrim -match '(?i)\.iso$') {
+        throw "image.path must not end with .iso (got '$pathTrim'). Resolve the ISO to sources\install.wim or sources\install.esd before apply."
+    }
+
+    # Label-relative media paths (volume:BAREMETAL_DATA\...) — never hardcode WinPE X:\Baremetal\...
+    if ($path -match '^(?i)volume:') {
+        $path = Resolve-BaremetalVolumePath -Path $path -RequireMediaMarker
+    }
+
     if (-not (Test-Path -LiteralPath $path)) {
         throw "Image path not found: $path"
     }

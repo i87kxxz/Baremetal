@@ -1,0 +1,27 @@
+{
+  "format": "wim",
+  "path": "sample.wim",
+  "editions": [
+    {
+      "index": 1,
+      "name": "Windows 11 Home",
+      "description": "Windows 11 Home (synthetic fixture)",
+      "architecture": "x64",
+      "version": "10.0.26100.1"
+    },
+    {
+      "index": 2,
+      "name": "Windows 11 Pro",
+      "description": "Windows 11 Pro (synthetic fixture)",
+      "architecture": "x64",
+      "version": "10.0.26100.1"
+    },
+    {
+      "index": 3,
+      "name": "Windows 11 Enterprise",
+      "description": "Windows 11 Enterprise (synthetic fixture)",
+      "architecture": "arm64",
+      "version": "10.0.26100.1"
+    }
+  ]
+}

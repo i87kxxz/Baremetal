@@ -57,6 +57,12 @@ function New-BaremetalProvisionPlan {
     $imageType = if ($Profile.Image.type) { $Profile.Image.type } else { $Profile.Image.Type }
     $imageIndex = if ($null -ne $Profile.Image.index) { $Profile.Image.index } else { $Profile.Image.Index }
 
+    # Defense-in-depth: never emit PlanOut Image.Path pointing at a raw ISO.
+    $imagePathTrim = ([string]$imagePath).Trim().TrimEnd('\', '/')
+    if ($imagePathTrim -match '(?i)\.iso$') {
+        throw "image.path must not end with .iso (got '$imagePathTrim'). Resolve the ISO to sources\install.wim or sources\install.esd before building a provision plan."
+    }
+
     $secretRefs = @()
     $accountPlans = @()
     foreach ($user in @($Profile.Users)) {

@@ -1,0 +1,22 @@
+{
+
+  "number": 2,
+
+  "model": "SanDisk Ultra USB 3.0",
+
+  "serial": "USB4C530012345678",
+
+  "busType": "USB",
+
+  "sizeGib": 28.67,
+
+  "sizeBytes": 30784028672,
+
+  "isRemovable": true,
+
+  "partitionStyle": "MBR",
+
+  "friendlyName": "SanDisk Ultra USB 3.0"
+
+}
+

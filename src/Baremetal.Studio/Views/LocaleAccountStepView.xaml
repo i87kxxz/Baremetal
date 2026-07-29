@@ -1,0 +1,80 @@
+<UserControl x:Class="Baremetal.Studio.Views.LocaleAccountStepView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:pages="clr-namespace:Baremetal.Studio.ViewModels.Pages">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Locale"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12" />
+                <TextBlock Text="Language" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="1"
+                         Style="{StaticResource FieldTextBoxStyle}"
+                         Margin="0,0,0,8" />
+                <TextBlock Text="Region" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Region, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="2"
+                         Style="{StaticResource FieldTextBoxStyle}"
+                         Margin="0,0,0,8" />
+                <TextBlock Text="Keyboard" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Keyboard, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="3"
+                         Style="{StaticResource FieldTextBoxStyle}"
+                         Margin="0,0,0,8" />
+                <TextBlock Text="Timezone" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Timezone, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="4"
+                         Style="{StaticResource FieldTextBoxStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Account"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12" />
+                <TextBlock Text="Hostname" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Hostname, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="5"
+                         Style="{StaticResource FieldTextBoxStyle}"
+                         Margin="0,0,0,8" />
+                <TextBlock Text="Local user" Margin="0,0,0,4" />
+                <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="6"
+                         Style="{StaticResource FieldTextBoxStyle}"
+                         Margin="0,0,0,8" />
+                <TextBlock Text="Password (memory only)" Margin="0,0,0,4" />
+                <PasswordBox x:Name="LocalPasswordBox"
+                             TabIndex="7"
+                             MinHeight="28"
+                             Margin="0,0,0,4"
+                             PasswordChanged="LocalPasswordBox_OnPasswordChanged" />
+                <TextBlock Text="Held as SecureString in memory. Never written to profile YAML."
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,12"
+                           FontSize="11" />
+                <TextBlock Text="Password mode (profile)" Margin="0,0,0,4" />
+                <ComboBox ItemsSource="{x:Static pages:LocaleAccountPageViewModel.PasswordModes}"
+                          SelectedItem="{Binding PasswordMode}"
+                          TabIndex="8"
+                          Margin="0,0,0,8" />
+                <TextBlock Text="Password output" Margin="0,0,0,4" />
+                <ComboBox ItemsSource="{x:Static pages:LocaleAccountPageViewModel.PasswordOutputs}"
+                          SelectedItem="{Binding PasswordOutput}"
+                          TabIndex="9" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

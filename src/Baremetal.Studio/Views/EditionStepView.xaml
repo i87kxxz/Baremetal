@@ -1,0 +1,47 @@
+<UserControl x:Class="Baremetal.Studio.Views.EditionStepView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="4">
+        <StackPanel>
+            <TextBlock Text="Select image edition"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,12" />
+            <TextBlock Text="Pick the WIM/ESD index that will be written to the profile."
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+            <ListBox ItemsSource="{Binding Editions}"
+                     SelectedItem="{Binding SelectedEdition}"
+                     MinHeight="180"
+                     TabIndex="1"
+                     Style="{StaticResource FieldListBoxStyle}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,4">
+                            <TextBlock FontWeight="SemiBold">
+                                <Run Text="Index " />
+                                <Run Text="{Binding Index, Mode=OneWay}" />
+                                <Run Text=" — " />
+                                <Run Text="{Binding Name, Mode=OneWay}" />
+                            </TextBlock>
+                            <TextBlock Text="{Binding Description}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Foreground="{DynamicResource SecondaryTextBrush}">
+                                <Run Text="{Binding Architecture, Mode=OneWay}" />
+                                <Run Text="  " />
+                                <Run Text="{Binding Version, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

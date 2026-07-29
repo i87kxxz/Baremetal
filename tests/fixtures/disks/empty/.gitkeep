@@ -1,0 +1,2 @@
+# Empty disk inventory fixture directory (no *.json).
+# FixtureDiskInventoryProvider returns an empty list for CI negative tests.

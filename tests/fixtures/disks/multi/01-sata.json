@@ -1,0 +1,22 @@
+{
+
+  "number": 1,
+
+  "model": "WDC WD10EZEX-08WN4A0",
+
+  "serialNumber": "WD-WCC6Y7ABCDEF",
+
+  "busType": "SATA",
+
+  "sizeGib": 931.51,
+
+  "sizeBytes": 1000204886016,
+
+  "isRemovable": false,
+
+  "partitionStyle": "GPT",
+
+  "friendlyName": "WDC WD10EZEX-08WN4A0"
+
+}
+
